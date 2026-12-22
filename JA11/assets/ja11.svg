@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 145" fill="none">
+  <title>JA11 USB-C to 3.5 mm adapter</title>
+  <defs>
+    <filter id="soft" x="-30%" y="-90%" width="165%" height="300%">
+      <feGaussianBlur stdDeviation="4.5"/>
+    </filter>
+    <filter id="near" x="-20%" y="-60%" width="140%" height="240%">
+      <feGaussianBlur stdDeviation="1.8"/>
+    </filter>
+    <pattern id="braid" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-17) scale(.86)">
+      <rect width="6" height="6" fill="#0a0b11"/>
+      <g stroke-linecap="round" stroke-width="2.4">
+        <path d="M.4 1.7 1.8 .3M3.4 4.7 4.8 3.3" stroke="#898c99"/>
+        <path d="M3.4 .3 4.8 1.7M.4 3.3 1.8 4.7" stroke="#40414e"/>
+      </g>
+      <path d="M.3 1.4 1.6 .1M3.3 4.4 4.6 3.1" stroke="#d3d5df" stroke-width=".45"/>
+    </pattern>
+    <linearGradient id="rubber" x2="0" y2="1">
+      <stop stop-color="#0c0d10"/>
+      <stop offset=".08" stop-color="#2b2b2e"/>
+      <stop offset=".27" stop-color="#505155"/>
+      <stop offset=".5" stop-color="#25262b"/>
+      <stop offset=".88" stop-color="#0c0b10"/>
+      <stop offset="1" stop-color="#22222b"/>
+    </linearGradient>
+    <linearGradient id="case" x2="0" y2="1">
+      <stop stop-color="#282932"/>
+      <stop offset=".025" stop-color="#898b98"/>
+      <stop offset=".083" stop-color="#555764"/>
+      <stop offset=".098" stop-color="#434551"/>
+      <stop offset=".39" stop-color="#282a35"/>
+      <stop offset=".5" stop-color="#23242e"/>
+      <stop offset=".58" stop-color="#323440"/>
+      <stop offset=".688" stop-color="#787e94"/>
+      <stop offset=".72" stop-color="#6c7186"/>
+      <stop offset=".8" stop-color="#2b2c3a"/>
+      <stop offset=".95" stop-color="#0a0b15"/>
+      <stop offset="1" stop-color="#393a45"/>
+    </linearGradient>
+    <linearGradient id="tip" x2="0" y2="1">
+      <stop stop-color="#71717c"/>
+      <stop offset=".02" stop-color="#fff"/>
+      <stop offset=".055" stop-color="#cccad0"/>
+      <stop offset=".069" stop-color="#f3f2f5"/>
+      <stop offset=".12" stop-color="#e3e2e7"/>
+      <stop offset=".49" stop-color="#bbbcc2"/>
+      <stop offset=".68" stop-color="#a6a5a9"/>
+      <stop offset=".73" stop-color="#c5c5c8"/>
+      <stop offset=".79" stop-color="#fff"/>
+      <stop offset=".838" stop-color="#f0efef"/>
+      <stop offset=".885" stop-color="#686871"/>
+      <stop offset=".94" stop-color="#292832"/>
+      <stop offset=".974" stop-color="#8b8c96"/>
+      <stop offset="1" stop-color="#c1c1c8"/>
+    </linearGradient>
+    <linearGradient id="alloy" x2="0" y2="1">
+      <stop stop-color="#24242c"/>
+      <stop offset=".024" stop-color="#6b6b74"/>
+      <stop offset=".06" stop-color="#494955"/>
+      <stop offset=".16" stop-color="#262832"/>
+      <stop offset=".31" stop-color="#161720"/>
+      <stop offset=".4" stop-color="#24252f"/>
+      <stop offset=".53" stop-color="#4b4d5e"/>
+      <stop offset=".63" stop-color="#888ea5"/>
+      <stop offset=".683" stop-color="#70768e"/>
+      <stop offset=".79" stop-color="#262936"/>
+      <stop offset=".89" stop-color="#0e0e17"/>
+      <stop offset=".96" stop-color="#171821"/>
+      <stop offset="1" stop-color="#505362"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#868797"/>
+      <stop offset=".2" stop-color="#363745"/>
+      <stop offset=".54" stop-color="#c8cbdb"/>
+      <stop offset=".73" stop-color="#87899e"/>
+      <stop offset=".93" stop-color="#393a47"/>
+      <stop offset="1" stop-color="#5d6073"/>
+    </linearGradient>
+    <linearGradient id="rose" x2="0" y2="1">
+      <stop stop-color="#a95054"/>
+      <stop offset=".14" stop-color="#ffd3ca"/>
+      <stop offset=".37" stop-color="#bb5353"/>
+      <stop offset=".53" stop-color="#e79898"/>
+      <stop offset=".655" stop-color="#ffe3dd"/>
+      <stop offset=".83" stop-color="#b2474a"/>
+      <stop offset="1" stop-color="#732a30"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="1" x2=".4" y2="0">
+      <stop stop-color="#9998a0"/>
+      <stop offset=".2" stop-color="#fff"/>
+      <stop offset=".45" stop-color="#a0a2ac"/>
+      <stop offset=".75" stop-color="#fffeff"/>
+      <stop offset=".88" stop-color="#dddde4"/>
+      <stop offset="1" stop-color="#61616c"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="#141524" stop-opacity="0"/>
+      <stop offset="1" stop-color="#00000c"/>
+    </linearGradient>
+    <linearGradient id="spec" x1="0" y1=".88" x2="1" y2=".12">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity=".4"/>
+      <stop offset=".61" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".23"/>
+    </linearGradient>
+    <linearGradient id="jacket">
+      <stop stop-color="#060511"/>
+      <stop offset=".22" stop-color="#080915" stop-opacity=".2"/>
+      <stop offset=".57" stop-color="#080915" stop-opacity=".1"/>
+      <stop offset=".75" stop-color="#080915" stop-opacity="0"/>
+      <stop offset="1" stop-color="#080915" stop-opacity=".32"/>
+    </linearGradient>
+    <path id="wire" d="M135 51.1C201 34.6 266-3 268 34C269.5 61.75 225 70.2 194 80.2"/>
+    <path id="housing" d="M-4.77-23.05H59.23A6.75 13.5 0 0 1 64-19.1L73.55 0A6.75 13.5 0 0 1 68.77 23.05H4.77Z"/>
+    <path id="shell" d="M-5.15-16.3H28.85A3 6 0 0 1 30.97-14.54L41.27 6.06A3 6 0 0 1 39.15 16.3H5.15Z"/>
+    <path id="usb-seam" d="M47.23-23.05A6.75 13.5 0 0 1 52-19.1L61.55 0A6.75 13.5 0 0 1 56.77 23.05"/>
+    <path id="jack-seam" d="M0-18.4A9.2 18.4 0 1 1 0 18.4"/>
+    <path id="cone" d="M79-18.4 110-12A6 12 0 0 1 110 12L79 18.4Z"/>
+    <clipPath id="plug-face"><use href="#housing"/></clipPath>
+    <clipPath id="jack-face"><rect width="30" height="36.8" y="-18.4"/></clipPath>
+  </defs>
+
+  <!-- Contact and diffuse shadows -->
+  <g fill="#191931">
+    <g filter="url(#soft)" opacity=".19">
+      <use href="#wire" fill="none" stroke="#1a1c32" stroke-width="11" transform="translate(1 6)"/>
+      <path d="m20 96 122-30 4-16L22 83Z"/>
+      <path d="m91 128 116-35-5-12-111 33Z"/>
+    </g>
+    <g filter="url(#near)" opacity=".32">
+      <path d="m38 96 97-24 2-9-90 22Z"/>
+      <path d="m98 131 94-29 1-7-93 27Z"/>
+    </g>
+  </g>
+
+  <!-- Woven jacket -->
+  <g stroke-linecap="round">
+    <use href="#wire" stroke="#0f1016" stroke-width="15.8"/>
+    <use href="#wire" stroke="#33343e" stroke-width="12.5" transform="translate(0 -1.2)"/>
+    <use href="#wire" stroke="#6c6f7d" stroke-width="8" transform="translate(0 -2)"/>
+    <use href="#wire" stroke="#adafc5" stroke-width="4" transform="translate(0 -2.7)" filter="url(#near)"/>
+    <use href="#wire" stroke="url(#braid)" stroke-width="15.7" opacity=".62"/>
+    <use href="#wire" stroke="url(#jacket)" stroke-width="15.8"/>
+    <path d="M193 80.5 215 73.7" stroke="#0b0915" stroke-width="15.5" opacity=".34"/>
+  </g>
+
+  <!-- USB-C connector -->
+  <g transform="translate(31 77) rotate(-14)">
+    <path d="M84-12H115A6 12 0 1 1 115 12H84Z" fill="url(#rubber)"/>
+    <path d="M115-12A6 12 0 1 1 115 12" stroke="#80828b" stroke-width=".55" opacity=".6"/>
+    <path d="M87-12H102L113 12H87Z" fill="url(#fade)" opacity=".43"/>
+    <g transform="translate(32)">
+      <use href="#housing" fill="url(#case)" stroke="#14141b" stroke-width=".6"/>
+      <use href="#housing" fill="url(#spec)" opacity=".18"/>
+      <g clip-path="url(#plug-face)">
+        <use href="#usb-seam" transform="translate(11)" stroke="url(#edge)" stroke-width="1.1"/>
+        <use href="#usb-seam" stroke="#13131b" stroke-width="2.3"/>
+        <use href="#usb-seam" stroke="url(#rose)" stroke-width="1.1"/>
+      </g>
+      <g transform="matrix(.35355 .7071 -.35355 .7071 0 0)">
+        <rect x="-27" y="-13.5" width="54" height="27" rx="13.5" fill="#15151c" stroke="url(#edge)" stroke-width="2"/>
+        <rect x="-24" y="-10.5" width="48" height="21" rx="10.5" fill="url(#rubber)" stroke="#07080a" stroke-width="1.5"/>
+      </g>
+      <!-- Laser etching -->
+      <path transform="matrix(.9 0 .45 .9 13 -13)" fill="#c2c3ce" d="M0 0h11l-2 2H0Zm0 3h8L6 5H3v3H0Zm12-3h3v6l-3 2Zm5 0h3v6l-3 2Zm5 0h9l2 2v6h-9l-2-2Zm3 2v4h5V2Z" fill-rule="evenodd"/>
+    </g>
+    <use href="#shell" fill="url(#tip)" stroke="#696873" stroke-width=".4"/>
+    <use href="#shell" fill="url(#spec)"/>
+    <use href="#shell" fill="url(#fade)" opacity=".25"/>
+    <g transform="matrix(.35355 .7071 -.35355 .7071 0 0)">
+      <rect x="-20.6" y="-6" width="41.2" height="12" rx="6" fill="#030306" stroke="url(#rim)" stroke-width="1.55"/>
+      <path d="M-18-2Q-20-1-18 2L16 2Q19 2 19-2Z" fill="#18181b"/>
+      <path d="M-14 1H16" stroke="#383743" stroke-width=".65"/>
+    </g>
+  </g>
+
+  <!-- Anodised 3.5 mm jack -->
+  <g transform="translate(99 112) rotate(-17.5)">
+    <use href="#cone" fill="url(#alloy)"/>
+    <use href="#cone" fill="url(#fade)" opacity=".46"/>
+    <path d="M110-12A6 12 0 0 1 110 12" stroke="url(#edge)" stroke-width=".55"/>
+    <path d="M0-18.4H79A9.2 18.4 0 0 1 79 18.4H0Z" fill="url(#alloy)" stroke="#1f2027" stroke-width=".35"/>
+    <g transform="translate(12)" clip-path="url(#jack-face)">
+      <use href="#jack-seam" stroke="#14151c" stroke-width="2.5"/>
+      <use href="#jack-seam" stroke="url(#rose)" stroke-width="1.2"/>
+    </g>
+    <use href="#jack-seam" transform="translate(78)" stroke="url(#edge)" stroke-width=".6" opacity=".52"/>
+    <path transform="matrix(.84 0 .15 .84 37 -9)" d="M7 0h3v8l-2 2H0l2.5-2.6H7ZM12 10V2l2-2h8v10h-3V7h-4v3Zm3-7.5v2.3h4V2.5Zm8-2.5h6v10h-3V3Zm7.5 0h6v10h-3V3Z" fill="#d1d2db" fill-rule="evenodd"/>
+    <ellipse rx="9.2" ry="18.4" fill="#181820" stroke="url(#edge)" stroke-width="1.2"/>
+    <ellipse rx="8.2" ry="16.4" cx="-.35" fill="url(#rim)" stroke="#07070e"/>
+    <ellipse rx="7.2" ry="14.4" cx="-.7" fill="#d7d8db" stroke="#fff" stroke-width=".4"/>
+    <ellipse rx="5.5" ry="10.6" cx="-.55" fill="#090914" stroke="url(#edge)" stroke-width=".6"/>
+    <path d="M-.5-10A5 10 0 0 0-.5 10Q-5-3 2-9Z" fill="#72737c" opacity=".7"/>
+  </g>
+</svg>

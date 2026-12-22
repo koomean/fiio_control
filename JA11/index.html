@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>JA11 Control</title>
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="preload" href="./assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      root.lang = navigator.language.startsWith("th") ? "th" : "en";
+      try {
+        root.dataset.theme = localStorage.getItem("ja11-theme") || root.dataset.theme;
+        root.lang = localStorage.getItem("ja11-language") || root.lang;
+      } catch {} // Preferences are optional in private browsing.
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <h1><img src="./assets/mark.svg" width="36" height="36" alt="">JA11 Control</h1>
+      <div class="tools">
+        <button id="language" class="ghost" aria-label="Switch to Thai" title="เปลี่ยนเป็นภาษาไทย">
+          <svg aria-hidden="true"><use href="./assets/icons.svg#globe"/></svg><span>EN</span>
+        </button>
+        <button id="themeToggle" class="ghost icon" aria-label="Dark mode" data-label-th="โหมดมืด" aria-pressed="false">
+          <svg aria-hidden="true"><use href="./assets/icons.svg#moon"/></svg>
+        </button>
+        <button id="help" class="ghost icon" aria-label="Quick guide" data-label-th="คู่มือใช้งาน" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="./assets/icons.svg#circle-help"/></svg>
+        </button>
+      </div>
+      <div class="connection">
+        <span id="connectionBadge" data-state="offline"><i></i><span id="connectionText">Disconnected</span></span>
+        <button id="connect" class="primary">
+          <svg aria-hidden="true"><use href="./assets/icons.svg#usb"/></svg><span>Connect JA11</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap workspace">
+    <aside class="device" aria-label="JA11">
+      <section class="panel overview" aria-labelledby="deviceName">
+        <div class="device-heading">
+          <div>
+            <h2 id="deviceName">FiiO JA11</h2>
+            <p>JadeAudio USB DAC</p>
+          </div>
+          <button class="icon ghost" id="read" aria-label="Read device settings" data-label-th="อ่านค่าอุปกรณ์อีกครั้ง" disabled>
+            <svg aria-hidden="true"><use href="./assets/icons.svg#refresh-cw"/></svg>
+          </button>
+        </div>
+        <img class="product" alt="" src="./assets/ja11.svg" width="300" height="145">
+        <dl class="readouts">
+          <div><dt data-th="อัตราสุ่มสัญญาณ">Sample rate</dt><dd id="sampleRate">—</dd></div>
+          <div><dt data-th="เฟิร์มแวร์">Firmware</dt><dd id="firmwareVersion">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel hardware" aria-labelledby="hardwareTitle">
+        <h2 id="hardwareTitle" data-th="ตั้งค่าอุปกรณ์">Device settings</h2>
+        <div class="hardware-row volume">
+          <div class="label-row">
+            <label for="deviceVolume"><svg aria-hidden="true"><use href="./assets/icons.svg#volume-2"/></svg><span data-th="ระดับเสียง">Output volume</span></label>
+            <span class="volume-box">
+              <input id="deviceVolumeNumber" type="number" min="0" max="60" step="1" placeholder="—" disabled aria-label="Output volume, 0 to 60" data-label-th="ระดับเสียง 0 ถึง 60">
+              <span>/ 60</span>
+            </span>
+          </div>
+          <input id="deviceVolume" type="range" min="0" max="60" step="1" value="0" disabled aria-describedby="volumeHelp">
+          <small class="sr-only" id="volumeHelp" data-th="หากเพิ่มเกิน 10 ระดับ ต้องยืนยันอีกครั้ง">Increases over 10 steps require confirmation.</small>
+          <button id="applyVolume" class="apply" disabled hidden>Set volume</button>
+        </div>
+        <div class="hardware-row">
+          <div class="label-row">
+            <label for="eqPreset"><svg aria-hidden="true"><use href="./assets/icons.svg#audio-lines"/></svg><span data-th="โปรแกรม EQ">EQ program</span></label>
+            <output id="activePreset" hidden></output>
+          </div>
+          <div class="select-wrap">
+            <select id="eqPreset" disabled>
+              <option value="" disabled selected data-th="ยังไม่เชื่อมต่อ">Not connected</option>
+              <option value="0">Vocal</option>
+              <option value="1">Classic</option>
+              <option value="2">Bass</option>
+              <option value="3">User 1</option>
+              <option value="4" data-th="ปิด EQ">Off</option>
+            </select>
+            <svg aria-hidden="true"><use href="./assets/icons.svg#chevron-down"/></svg>
+          </div>
+          <button id="applyPreset" class="apply" disabled hidden data-th="เปิดใช้งาน">Activate</button>
+        </div>
+        <div class="hardware-row">
+          <label for="uacMode"><svg aria-hidden="true"><use href="./assets/icons.svg#usb"/></svg><span data-th="โหมดเสียง USB">USB audio mode</span></label>
+          <div class="select-wrap">
+            <select id="uacMode" aria-describedby="restartHint" disabled>
+              <option value="" disabled selected data-th="ยังไม่เชื่อมต่อ">Not connected</option>
+              <option value="0">UAC 1.0</option>
+              <option value="1">UAC 2.0</option>
+            </select>
+            <svg aria-hidden="true"><use href="./assets/icons.svg#chevron-down"/></svg>
+          </div>
+          <button id="applyUac" class="apply" disabled hidden data-th="เปลี่ยนโหมด" aria-describedby="restartHint">Switch mode</button>
+        </div>
+        <div class="hardware-row headset">
+          <div class="label-row">
+            <label for="inlineControl"><svg aria-hidden="true"><use href="./assets/icons.svg#mic"/></svg><span data-th="ไมค์และรีโมตหูฟัง">Headset mic &amp; remote</span></label>
+            <input id="inlineControl" type="checkbox" role="switch" aria-describedby="restartHint" disabled>
+          </div>
+          <p id="restartHint" data-th="JA11 จะรีสตาร์ตเมื่อเปลี่ยนโหมด USB หรือการตั้งค่าไมค์">Changing USB mode or mic settings restarts the JA11.</p>
+        </div>
+      </section>
+    </aside>
+
+    <div class="editor">
+      <section class="panel equalizer" aria-labelledby="responseTitle">
+        <div class="heading eq-heading">
+          <div class="title">
+            <h2 id="responseTitle" data-th="พาราเมตริก EQ">Parametric EQ</h2>
+            <span class="slot">User 1</span>
+          </div>
+          <div class="actions">
+            <button id="undo" class="ghost icon" aria-label="Undo" data-label-th="เลิกทำ" disabled><svg aria-hidden="true"><use href="./assets/icons.svg#undo-2"/></svg></button>
+            <button id="redo" class="ghost icon" aria-label="Redo" data-label-th="ทำซ้ำ" disabled><svg aria-hidden="true"><use href="./assets/icons.svg#redo-2"/></svg></button>
+            <i class="divider"></i>
+            <button id="import" class="ghost" aria-label="Import JSON" data-label-th="นำเข้า JSON">
+              <svg aria-hidden="true"><use href="./assets/icons.svg#upload"/></svg><span data-th="นำเข้า">Import</span>
+            </button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden>
+            <button id="export" class="ghost" aria-label="Export JSON" data-label-th="ส่งออก JSON">
+              <svg aria-hidden="true"><use href="./assets/icons.svg#download"/></svg><span data-th="ส่งออก">Export</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="plot-frame">
+          <svg id="responsePlot" role="group" aria-labelledby="plotTitle plotDescription">
+            <title id="plotTitle" data-th="กราฟการตอบสนองความถี่ที่คำนวณได้">Calculated frequency response</title>
+            <desc id="plotDescription" data-th="ลากจุดเพื่อปรับความถี่และเกน หรือใช้ปุ่มลูกศร">Drag points or use the arrow keys to change frequency and gain.</desc>
+            <defs>
+              <linearGradient id="spectrum">
+                <stop offset="0%" stop-color="var(--band1)"/><stop offset="15%" stop-color="var(--band1)"/>
+                <stop offset="36%" stop-color="var(--band2)"/><stop offset="56%" stop-color="var(--band3)"/>
+                <stop offset="76%" stop-color="var(--band4)"/><stop offset="95%" stop-color="var(--band5)"/>
+              </linearGradient>
+              <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="white" stop-opacity=".27"/><stop offset="1" stop-color="white" stop-opacity=".01"/>
+              </linearGradient>
+              <mask id="falloff" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fade)"/></mask>
+            </defs>
+            <g id="plotGrid"></g>
+            <path id="responseFill" fill="url(#spectrum)" mask="url(#falloff)"></path>
+            <path id="responsePath" stroke="url(#spectrum)" fill="none"></path>
+            <g id="plotHandles"></g>
+          </svg>
+          <div id="probe" hidden></div>
+        </div>
+
+        <div class="preamp">
+          <label for="masterGain"><svg aria-hidden="true"><use href="./assets/icons.svg#sliders-horizontal"/></svg><span data-th="ปรีแอมป์">Preamp</span></label>
+          <span class="range-end">−12</span>
+          <input id="masterGainRange" type="range" min="-12" max="12" step="0.1" value="0" aria-label="Preamp gain" data-label-th="ปรับเกนปรีแอมป์">
+          <span class="range-end">+12</span>
+          <div class="value-box"><input id="masterGain" type="number" min="-12" max="12" step="0.1" value="0" required><span>dB</span></div>
+        </div>
+      </section>
+
+      <section class="panel bank" aria-labelledby="bandsTitle">
+        <div class="heading bank-heading">
+          <h2 id="bandsTitle" data-th="ย่านความถี่">Filter bands</h2>
+          <div class="actions">
+            <div class="select-wrap templates">
+              <svg aria-hidden="true"><use href="./assets/icons.svg#chart-spline"/></svg>
+              <select id="curve" aria-label="Local EQ templates" data-label-th="ชุดค่า EQ สำหรับแก้ไข">
+                <option value="custom" disabled data-th="กำหนดเอง">Custom</option>
+                <option value="device" disabled data-th="ค่าจาก JA11">From JA11</option>
+                <option value="studio">Studio</option>
+                <option value="warm">Warm</option>
+                <option value="bright">Bright</option>
+                <option value="flat" data-th="เสียงราบ">Flat</option>
+              </select>
+              <svg aria-hidden="true"><use href="./assets/icons.svg#chevron-down"/></svg>
+            </div>
+            <button id="flat" class="outline"><svg aria-hidden="true"><use href="./assets/icons.svg#rotate-ccw"/></svg><span data-th="รีเซ็ต">Set flat</span></button>
+            <button id="revert" class="outline" data-th="คืนค่า JA11" hidden>Restore JA11</button>
+          </div>
+        </div>
+        <table class="bands-table" aria-labelledby="bandsTitle">
+          <thead>
+            <tr>
+              <th scope="col" data-th="ย่าน">Band</th>
+              <th scope="col" data-th="ชนิดฟิลเตอร์">Filter type</th>
+              <th scope="col" data-th="ความถี่">Frequency</th>
+              <th scope="col" data-th="เกน">Gain</th>
+              <th scope="col" data-th="ค่า Q">Q factor</th>
+            </tr>
+          </thead>
+          <tbody id="bands"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+  <footer class="commit-bar">
+    <div class="wrap commit-inner">
+      <div class="commit-state">
+        <svg aria-hidden="true"><use href="./assets/icons.svg#info"/></svg>
+        <div aria-live="polite" aria-atomic="true">
+          <strong id="commitTitle">Offline preview</strong>
+          <span id="status">Connect your JA11 to listen or save.</span>
+        </div>
+      </div>
+      <div class="commit-actions">
+        <button class="ghost" id="compare" disabled><svg aria-hidden="true"><use href="./assets/icons.svg#arrow-left-right"/></svg><span>Compare</span></button>
+        <button class="outline" id="preview" disabled><svg aria-hidden="true"><use href="./assets/icons.svg#headphones"/></svg><span data-th="ลองฟัง">Preview</span></button>
+        <button class="primary" id="save" disabled><svg aria-hidden="true"><use href="./assets/icons.svg#save"/></svg><span data-th="บันทึกลง JA11">Save to JA11</span></button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="heading">
+      <h2 id="guideTitle" data-th="คู่มือใช้งาน JA11">JA11 quick guide</h2>
+      <button id="closeGuide" class="ghost icon" aria-label="Close" data-label-th="ปิด" autofocus><svg aria-hidden="true"><use href="./assets/icons.svg#x"/></svg></button>
+    </div>
+    <h3 data-th="เชื่อมต่ออุปกรณ์">Connect your device</h3>
+    <p data-th="เสียบ JA11 ที่ใช้เฟิร์มแวร์ 1.9 ขึ้นไป เปิดหน้านี้ด้วย Chrome หรือ Edge บนคอมพิวเตอร์ผ่าน HTTPS หรือ localhost กดเชื่อมต่อ แล้วเลือก JA11 หากมีการรีสตาร์ตให้เชื่อมต่อใหม่">Plug in a JA11 with firmware 1.9 or later. Open this page in desktop Chrome or Edge over HTTPS or localhost. Select Connect JA11 and choose the device. Reconnect after a restart.</p>
+    <h3 data-th="ปรับเสียงใน User 1">Tune User 1</h3>
+    <p data-th="เริ่มจากชุดค่าตัวอย่างหรือนำเข้าไฟล์ JSON ลากจุดไปทางซ้ายหรือขวาเพื่อปรับความถี่ และขึ้นหรือลงเพื่อปรับเกน ใช้ปุ่มลูกศรร่วมกับ Shift เพื่อปรับทีละมากขึ้น">Start from a local template or import JSON. Drag a point horizontally for frequency or vertically for gain. For finer changes, use the arrow keys. Hold Shift for larger steps.</p>
+    <p data-th="กราฟแสดงผลคำนวณที่ 48 kHz ปรับได้ตั้งแต่ 20 Hz ถึง 20 kHz เกนและปรีแอมป์ ±12 dB ค่า Q ตั้งแต่ 0.10 ถึง 10.00 ค่ายิ่งสูง ย่าน Peak ยิ่งแคบ">The graph estimates the response at 48 kHz. Set frequency from 20 Hz to 20 kHz, gain and preamp within ±12 dB, and Q from 0.10 to 10.00. Higher Q narrows a peak.</p>
+    <h3 data-th="ลองฟังและบันทึก">Listen and save</h3>
+    <p data-th="ลดระดับเสียงก่อนลองฟัง ปุ่มลองฟังเปิด User 1 ชั่วคราว ปุ่มเปรียบเทียบสลับระหว่างค่าที่อ่านล่าสุดและฉบับร่าง ปุ่มบันทึกลง JA11 เท่านั้นที่จะเขียนค่าถาวรใน User 1">Lower the output volume before listening. Preview activates your User 1 draft temporarily. Compare switches between the last device read and the draft. Only Save to JA11 writes User 1 to device memory.</p>
+    <p class="ids">FiiO / JadeAudio JA11 &nbsp;·&nbsp; USB 2972:0101 / 0102 &nbsp;·&nbsp; HID 02</p>
+  </dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

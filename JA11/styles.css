@@ -1,0 +1,506 @@
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("./assets/dm-sans.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans Thai";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/noto-sans-thai.woff2") format("woff2");
+}
+:root {
+  color-scheme: light;
+  --canvas: #f4f5f9;
+  --panel: #fff;
+  --ink: #191b2c;
+  --body: #36394d;
+  --muted: #666c83;
+  --subtle: #858aa0;
+  --stroke: #e3e5ee;
+  --input: #dfe1eb;
+  --track: #e7e8f0;
+  --soft: #f6f7fb;
+  --wash: #f0edff;
+  --accent: #6947ed;
+  --purple: #603de0;
+  --ok: #087459;
+  --warning: #a45a00;
+  --error: #c33448;
+  --band1: #0aaea5;
+  --band2: #337ff4;
+  --band3: #8450f1;
+  --band4: #e64e99;
+  --band5: #f58330;
+  --point1: #04817c;
+  --point2: #246ce1;
+  --point3: #7d49eb;
+  --point4: #ca357e;
+  --point5: #bf5105;
+  --num: white;
+  --gap: clamp(14px, 2.2vh, 24px);
+  --pad: clamp(18px, 1.8vw, 28px);
+  --y: clamp(12px, 3.5vh - 14px, 24px);
+  --head-height: clamp(64px, 8vh, 80px);
+  --foot-height: clamp(66px, 8.5vh, 86px);
+  --edge: clamp(12px, 5vh - 23px, 32px);
+  --row: clamp(38px, 4.96vh, 54px);
+  --field: clamp(31px, 3.86vh, 39px);
+  font: 500 14px/1.45 "DM Sans", "Noto Sans Thai", sans-serif;
+  font-variant-numeric: tabular-nums;
+  scroll-padding-block: 16px calc(var(--foot-height) + 18px);
+  background: var(--canvas);
+  color: var(--ink);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #12131b;
+  --panel: #1d1f2b;
+  --ink: #f4f4fc;
+  --body: #dcdeee;
+  --muted: #abaec3;
+  --subtle: #9599ae;
+  --stroke: #313446;
+  --input: #3e4156;
+  --track: #373a50;
+  --soft: #252838;
+  --wash: #352b59;
+  --accent: #7955ed;
+  --purple: #b7a4ff;
+  --ok: #56d6af;
+  --warning: #ffc26c;
+  --error: #ff90a0;
+  --band1: #23d1c4;
+  --band2: #579bfd;
+  --band3: #a780ff;
+  --band4: #f968ad;
+  --band5: #ff9b54;
+  --point1: var(--band1);
+  --point2: var(--band2);
+  --point3: var(--band3);
+  --point4: var(--band4);
+  --point5: var(--band5);
+  --num: #131625;
+}
+* {box-sizing:border-box}
+[hidden] {display:none !important}
+body, h1, h2, h3, p, dl, dd {margin:0}
+body {min-height:100svh; display:flex; flex-direction:column}
+.wrap {width:min(1300px, 93%); margin-inline:auto}
+h1, h2, h3, label, .title, .tools, .topbar-inner, .actions, .connection, .heading,
+.label-row, .device-heading, .commit-inner, .commit-actions, .commit-state, .preamp {
+  display:flex;
+  align-items:center;
+}
+h1, h2, h3 {letter-spacing:-.035em; font-weight:710; line-height:1.3}
+h1 {font-size:22px; gap:12px; margin-right:auto; letter-spacing:-.05em}
+h2 {font-size:19px}
+h3 {font-size:15px; letter-spacing:-.015em}
+:lang(th) :is(h2, h3, label, button, th, p) {letter-spacing:normal}
+svg:where(:not(#responsePlot)) {display:block; width:18px; height:18px; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; fill:none; flex:none}
+.sr-only {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+input, select, button {font:inherit; color:inherit; margin:0; padding:0; font-variant-numeric:inherit}
+button, select, input[type=range], input[type=checkbox] {cursor:pointer}
+button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:40px;
+  padding:0 16px;
+  white-space:nowrap;
+  color:var(--body);
+  font-weight:620;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:transparent;
+  transition:color .15s, background .15s, border-color .15s;
+}
+button:enabled:hover {background:var(--soft); color:var(--ink)}
+button:disabled, input:disabled, select:disabled {cursor:not-allowed; color:var(--subtle); opacity:1}
+:focus-visible, .value-box:focus-within {outline:2px solid var(--purple); outline-offset:2px}
+.ghost {padding-inline:10px}
+.icon {width:36px; min-height:36px; padding:0}
+.icon:disabled {color:color-mix(in srgb,var(--muted) 45%,var(--panel))}
+.primary {background:var(--accent); color:white; box-shadow:0 2px 4px #38259218}
+.primary:enabled:hover {background:#5936d2; color:white}
+.primary:disabled {background:color-mix(in srgb,var(--accent) 51%,var(--panel)); color:white; box-shadow:none}
+.outline {border-color:var(--input); background:var(--panel)}
+.outline:enabled:hover {border-color:var(--subtle)}
+.outline:disabled {background:var(--soft)}
+input[type=number], select, .value-box {
+  height:var(--field);
+  min-width:0;
+  width:100%;
+  font-weight:560;
+  background:var(--panel);
+  color:var(--ink);
+  border:1px solid var(--input);
+  border-radius:8px;
+  transition:background .15s, border-color .15s;
+}
+input[type=number] {appearance:textfield; padding:0 10px; text-align:center}
+input::-webkit-inner-spin-button, input::-webkit-outer-spin-button {-webkit-appearance:none; margin:0}
+.value-box {display:flex; gap:4px; align-items:center; padding:0 11px 0 8px}
+.value-box input[type=number] {border:none; height:100%; padding:0; outline:none; background:none}
+.value-box span, .volume-box span {color:var(--muted); font-size:12.5px; font-weight:500}
+.select-wrap {position:relative; width:100%; color:var(--muted)}
+.select-wrap svg {position:absolute; width:16px; height:16px; top:50%; right:10px; transform:translateY(-50%); pointer-events:none}
+select {appearance:none; padding:0 30px 0 12px; text-overflow:ellipsis}
+select:disabled, input[type=number]:disabled {background:var(--soft); color:var(--muted); border-color:var(--stroke); font-weight:500}
+:is(input[type=number], select):enabled:hover, .value-box:hover {border-color:var(--subtle)}
+input[type=number][aria-invalid=true], .value-box:has([aria-invalid=true]) {border-color:var(--error); color:var(--error); outline-color:var(--error)}
+input[type=range] {
+  --fill:var(--band,var(--accent));
+  --bar:linear-gradient(to right, var(--track) var(--from), var(--fill) var(--from) var(--to), var(--track) var(--to));
+  width:100%;
+  min-width:0;
+  height:30px;
+  appearance:none;
+  background:transparent;
+  border-radius:5px;
+}
+input[type=range]::-webkit-slider-runnable-track {height:5px; border-radius:5px; background:var(--bar)}
+input[type=range]::-moz-range-track {height:5px; border-radius:5px; background:var(--bar)}
+input[type=range]::-webkit-slider-thumb {
+  margin-top:-5px; appearance:none; width:15px; height:15px; border-radius:100%;
+  background:var(--fill); box-shadow:0 0 0 2px var(--panel), 0 1px 5px #19183444;
+}
+input[type=range]::-moz-range-thumb {
+  width:15px; height:15px; border-radius:100%; border:0; background:var(--fill);
+  box-shadow:0 0 0 2px var(--panel), 0 1px 5px #19183444;
+}
+input[type=range]:disabled {--fill:color-mix(in srgb,var(--subtle) 42%,var(--panel))}
+input[type=range]:enabled:hover {filter:saturate(1.2) brightness(1.05)}
+
+/* The header and action bar share the same alignment as the editor. */
+.topbar {background:var(--panel); border-bottom:1px solid var(--stroke)}
+.topbar-inner {min-height:var(--head-height)}
+.tools {gap:4px; color:var(--muted)}
+.tools button {color:inherit}
+.tools .icon svg {width:20px; height:20px}
+#language {gap:6px; font-size:13px}
+.connection {gap:20px}
+.connection::before {content:""; width:1px; height:24px; background:var(--stroke); margin-left:17px}
+#connectionBadge {display:flex; align-items:center; gap:9px; color:var(--muted); font-size:13.5px; font-weight:540}
+#connectionBadge i {width:8px; height:8px; background:#9ca1b2; border-radius:50%; box-shadow:0 0 0 4px var(--soft)}
+#connectionBadge[data-state=connected] {color:var(--ok)}
+#connectionBadge[data-state=restarting] {color:var(--warning)}
+#connectionBadge:not([data-state=offline]) i {background:currentColor; box-shadow:0 0 0 4px color-mix(in srgb,currentColor 12%,transparent)}
+#connect {min-width:146px}
+#connect svg {width:19px; height:19px}
+.workspace {display:grid; grid-template-columns:clamp(278px,24%,320px) minmax(0,1fr); gap:var(--gap); margin-block:var(--edge)}
+.device, .editor {display:flex; flex-direction:column; min-width:0; gap:var(--gap)}
+.panel, dialog {
+  background:var(--panel);
+  border:1px solid var(--stroke);
+  box-shadow:0 2px 4px #1e215005, 0 4px 16px #1e215003;
+  border-radius:18px;
+  padding:var(--y) var(--pad);
+}
+.heading, .label-row, .device-heading, .commit-inner {justify-content:space-between; gap:10px}
+
+/* JA11 and device-wide settings */
+.overview {
+  display:flex; flex-direction:column; justify-content:space-between;
+  background:radial-gradient(ellipse 95% 67% at 70% 32%, var(--wash), var(--panel)),var(--panel);
+  padding-bottom:0;
+}
+.device-heading {align-items:flex-start}
+.device-heading h2, .eq-heading h2 {font-size:22px}
+.device-heading p {margin-top:2px; font-weight:480; color:var(--muted); font-size:13px}
+#read {margin:-2px -6px 0 0}
+.product {display:block; width:calc(100% + 26px); margin:2px -13px 6px; object-fit:contain; height:clamp(90px, 23vh - 81px, 165px)}
+.readouts {display:grid; grid-template-columns:1fr 1fr; padding-block:clamp(9px, 3vh - 14px, 20px); border-top:1px solid var(--stroke)}
+.readouts div+div {padding-left:18%; border-left:1px solid var(--stroke)}
+.readouts dt {color:var(--muted); font-size:13px}
+.readouts dd {font-weight:650; margin-top:3px; font-size:16px; line-height:1.2}
+.hardware {display:flex; flex-direction:column; flex-grow:1; padding-block:calc(var(--y) + 2px)}
+.hardware h2 {margin-bottom:4px}
+.hardware-row {display:grid; align-content:center; flex:1 0 auto; padding-block:clamp(6px, 3.5vh - 22px, 20px); gap:clamp(6px, 1vh, 10px)}
+.hardware-row+.hardware-row {border-top:1px solid var(--stroke)}
+.hardware label, .preamp label {font-weight:605; gap:9px}
+.headset label {font-size:13.5px; gap:7px}
+#inlineControl {flex:none}
+.hardware label svg, .preamp label svg {color:var(--muted)}
+.hardware select {height:calc(var(--field) + 4px); font-size:13.5px}
+.volume {gap:3px; padding-bottom:8px}
+.volume-box {display:flex; align-items:center; gap:5px}
+.volume-box #deviceVolumeNumber {width:42px; padding:0; height:28px}
+.volume-box #deviceVolumeNumber:disabled {background:none; border:none; width:24px; color:var(--muted)}
+.volume-box span {font-size:13px}
+#activePreset {color:var(--purple); font-weight:650; font-size:13px}
+.apply {background:var(--wash); color:var(--purple); font-size:13px; min-height:34px}
+.apply:enabled:hover {color:white; background:var(--accent)}
+.headset {padding-bottom:0; gap:10px}
+#inlineControl {appearance:none; width:38px; height:22px; background:var(--subtle); border-radius:12px; padding:3px}
+#inlineControl::before {content:""; display:block; height:16px; width:16px; border-radius:50%; background:white; box-shadow:0 1px 3px #16204135; transition:transform .16s}
+#inlineControl:disabled {background:color-mix(in srgb,var(--subtle) 34%,var(--panel))}
+#inlineControl:checked {background:var(--accent)}
+#inlineControl:checked::before {transform:translateX(16px)}
+#restartHint {color:var(--muted); font-size:12.5px; line-height:1.5; font-weight:450}
+
+/* Interactive frequency response */
+.equalizer {flex-grow:1; display:flex; flex-direction:column; gap:clamp(7px, 4vh - 22px, 20px)}
+.eq-heading .title {gap:12px}
+.slot {font-weight:650; font-size:12px; color:var(--purple); border-radius:7px; background:var(--wash); padding:4px 9px; white-space:nowrap}
+.actions {gap:2px}
+.actions button {font-size:13.5px; min-height:35px}
+.actions svg {width:17px; height:17px}
+.actions .divider {height:20px; border-left:1px solid var(--stroke); margin-inline:9px}
+.eq-heading {margin-right:-8px}
+.plot-frame {
+  position:relative;
+  flex-grow:1;
+  min-height:160px;
+}
+#responsePlot {position:absolute; inset:0; display:block; width:100%; height:100%; user-select:none; overflow:visible}
+.axis-label {font-size:12px; font-weight:510; fill:var(--muted)}
+.grid-line {stroke:var(--stroke); stroke-width:1}
+.grid-line.minor {opacity:.43}
+.zero-line {stroke:var(--subtle); stroke-dasharray:4 5; stroke-width:1.1}
+#responsePath {stroke-linecap:round; stroke-width:3.1; stroke-linejoin:round}
+.band-handle {cursor:grab; touch-action:none; fill:var(--point); stroke:var(--panel); stroke-width:2.5; filter:drop-shadow(0 1px 2px #19183426)}
+.band-handle:is(:focus-visible, :hover, .active) {outline:none; stroke-width:3px; filter:drop-shadow(0 0 5px var(--band))}
+.band-handle:active {cursor:grabbing}
+.handle-stem {stroke:var(--band); opacity:.65; stroke-width:1.3; stroke-dasharray:3 3}
+.handle-label {pointer-events:none; fill:var(--num); font-weight:730; font-size:12px; text-anchor:middle}
+#probe {
+  pointer-events:none; background:var(--ink); color:var(--panel); position:absolute; font-size:12px;
+  border-radius:7px; padding:6px 10px; transform:translate(-50%,-100%); white-space:nowrap; box-shadow:0 2px 8px #13152614;
+}
+.preamp {gap:14px; padding-top:clamp(7px, 3vh - 14px, 18px); border-top:1px solid var(--stroke)}
+.preamp label {margin-right:12px; white-space:nowrap}
+.preamp .value-box {flex:none; width:92px; margin-left:10px}
+.range-end {color:var(--muted); font-size:12px}
+#masterGainRange {--bar:linear-gradient(to right, var(--accent) var(--to), var(--track) var(--to))}
+
+/* Precision controls */
+.bank {padding-bottom:calc(var(--y) - 3px)}
+.bank-heading {margin-bottom:clamp(6px, 3vh - 15px, 16px)}
+.bank .actions {gap:10px}
+.bank button, .templates select {min-height:35px; border-radius:9px; padding-inline:13px; font-size:13px; font-weight:590}
+.templates {width:auto}
+.templates select {padding-inline:35px 29px; color:var(--body); height:35px}
+.templates svg:first-child {left:11px; color:var(--purple)}
+.bands-table {border-collapse:collapse; table-layout:fixed; width:100%}
+.bands-table th, .bands-table td {padding:0; text-align:left; font-weight:500}
+.bands-table thead th {font-size:13px; color:var(--muted); padding-bottom:8px; font-weight:540}
+.bands-table thead th:first-child {width:10%}
+.bands-table thead th:nth-child(2) {width:23%}
+.bands-table thead th:nth-child(3) {width:20%}
+.bands-table thead th:last-child {width:12%}
+.bands-table tr>:is(td,th):not(:first-child,:last-child) {padding-right:clamp(14px,2.4vw,42px)}
+.bands-table tbody tr {height:var(--row)}
+.bands-table tbody tr:first-child {border-top:1px solid var(--stroke)}
+.bands-table tbody tr:first-child > * {padding-top:6px; height:calc(var(--row) + 6px)}
+.band-id {display:grid; place-items:center; background:var(--point); color:var(--num); font-weight:700; border-radius:100%; width:25px; height:25px; font-size:13px; margin-left:4px}
+tr:focus-within .band-id, tr.active .band-id {box-shadow:0 0 0 4px color-mix(in srgb,var(--band) 18%,transparent)}
+.filter select {padding-left:38px}
+.filter svg:first-child {width:20px; height:18px; left:10px; color:var(--band); stroke-width:2.2}
+.gain {display:flex; align-items:center; gap:clamp(10px,1.2vw,22px)}
+.gain .value-box {flex:0 0 87px}
+.gain input[type=range] {flex:1; width:0}
+.gain input[type=range]::-webkit-slider-runnable-track {height:4px}
+.gain input[type=range]::-webkit-slider-thumb {width:13px; height:13px; margin-top:-4.5px}
+.gain input[type=range]::-moz-range-thumb {width:13px; height:13px}
+
+/* State and audition */
+.commit-bar {
+  position:sticky; bottom:0; z-index:2; margin-top:auto; padding-bottom:env(safe-area-inset-bottom);
+  background:var(--panel); border-top:1px solid var(--stroke); box-shadow:0 -2px 12px #19183404;
+}
+.commit-inner {min-height:var(--foot-height); padding-block:10px}
+.commit-state {gap:12px}
+.commit-state svg {color:var(--purple); height:21px; width:21px}
+.commit-state[data-kind=ok] svg {color:var(--ok)}
+.commit-state[data-kind=error] :is(svg,#status) {color:var(--error)}
+.commit-state[data-kind=warning] :is(svg,#status) {color:var(--warning)}
+.commit-state strong {display:block; font-weight:655}
+#status {color:var(--muted); font-size:13px; display:block; font-weight:460; overflow-wrap:anywhere}
+.commit-actions {gap:12px}
+.commit-actions button {min-height:42px; padding-inline:20px}
+.commit-actions .ghost {padding-inline:12px}
+.commit-actions [aria-pressed=true] {color:var(--purple); background:var(--wash)}
+dialog {width:min(475px,92%); padding:24px; color:var(--ink); box-shadow:0 18px 65px #15123328}
+dialog::backdrop {background:#12112564; backdrop-filter:blur(3px)}
+dialog h3 {margin-top:16px}
+dialog p {margin-top:6px; font-weight:450; line-height:1.58; color:var(--body)}
+dialog .ids {margin-top:20px; padding-top:14px; font-size:12px; color:var(--muted); border-top:1px solid var(--stroke)}
+.q-label {display:none}
+
+@media (min-width: 961px) {
+  .workspace {min-height:min(960px, calc(100svh - var(--edge) * 2 - var(--head-height) - var(--foot-height) - 2px))}
+  .hardware-row:has(.apply:not([hidden])) {grid-template-columns:minmax(0,1fr) auto}
+  .hardware-row:has(.apply:not([hidden])) > :first-child {grid-column:1/-1}
+  .hardware-row .apply {font-size:12px; padding-inline:10px}
+  .volume:has(.apply:not([hidden])) .apply {grid-column:1/-1}
+}
+@media (max-width:1150px) {
+  .wrap {width:95%}
+  .workspace {grid-template-columns:258px minmax(0,1fr)}
+  .panel {padding-inline:18px}
+  .bands-table tr>:is(td,th):not(:first-child,:last-child) {padding-right:14px}
+  .bands-table thead th:first-child {width:9%}
+  .bands-table thead th:nth-child(2) {width:25%}
+  .bands-table thead th:nth-child(3) {width:19%}
+  .gain {gap:10px}
+  .gain .value-box {flex-basis:77px}
+  .value-box {padding-inline:5px 8px; gap:2px}
+  .filter select {padding-left:31px; padding-right:23px; font-size:13px}
+  .filter svg:first-child {left:7px}
+  .select-wrap svg:last-child {right:7px}
+  .readouts div+div {padding-left:14%}
+  .headset label {font-size:13px}
+  .headset .label-row {gap:5px}
+}
+@media (min-width:961px) and (max-height:790px) {
+  :root {--head-height:60px; --foot-height:62px; --edge:12px; --gap:14px}
+  .hardware-row {gap:5px; padding-block:6px}
+  .hardware-row:last-child {padding-bottom:0}
+  .hardware select {height:33px}
+  .hardware h2 {margin:0}
+  .hardware-row .label-row {min-height:22px}
+  .device-heading h2, .eq-heading h2 {font-size:20px}
+  .product {margin-block:0}
+  .bank-heading {margin-bottom:5px}
+  .bands-table thead th {padding-bottom:4px}
+  .commit-inner {padding-block:7px}
+}
+@media (max-width:960px) {
+  :root {--edge:16px; --gap:16px; --y:18px; --row:48px; --field:37px}
+  .workspace {display:flex; flex-direction:column}
+  .device {display:contents}
+  body:has([data-state=offline]) .commit-inner {min-height:0}
+  body:has([data-state=offline]) .commit-actions {display:none}
+  .hardware {order:3; display:grid; grid-template-columns:1fr 1fr; column-gap:32px}
+  .hardware h2 {grid-column:1/-1}
+  .hardware .hardware-row {align-content:start; padding-block:12px}
+  .hardware .hardware-row:nth-child(3) {border-top:none}
+  .overview {display:grid; grid-template-columns:1fr 190px 1.3fr; gap:12px; padding-block:12px; align-items:center}
+  .device-heading {align-items:center; justify-content:start; gap:12px}
+  .readouts {border:0; padding:0}
+  .product {width:100%; height:76px; margin:0}
+  .plot-frame {min-height:235px}
+  .commit-actions {gap:6px}
+  .commit-actions button {padding-inline:12px}
+}
+@media (max-width:760px) {
+  .wrap {width:calc(100% - 28px)}
+  .tools {gap:0}
+  .tools .icon, #language {padding:0 5px; width:auto; min-width:34px}
+  .connection {gap:12px}
+  .connection::before {margin-left:10px}
+  .topbar-inner {flex-wrap:wrap; min-height:64px}
+  h1 {font-size:20px; gap:9px}
+  h1 img {width:32px; height:32px}
+  #connect {min-width:0; padding-inline:12px}
+  .device-heading {gap:5px}
+  .overview {grid-template-columns:1fr 145px 1.2fr}
+  .product {height:68px}
+  .eq-heading .title {gap:9px}
+  .actions button {padding-inline:6px}
+  .commit-actions button {font-size:13px; padding-inline:9px; gap:6px}
+  .commit-state {gap:8px}
+  .preamp {gap:10px}
+  .preamp label {margin:0}
+  .preamp .value-box {margin-left:2px; width:80px}
+  .gain input[type=range] {display:none}
+  .gain .value-box {flex:auto}
+  .bands-table thead th:nth-child(2) {width:30%}
+  .bands-table thead th:nth-child(3) {width:24%}
+  .bands-table thead th:last-child {width:16%}
+}
+@media (max-width:665px) {
+  :root {--edge:12px; --gap:12px; --y:15px; --field:38px; scroll-padding-bottom:152px}
+  .panel {padding-inline:15px; border-radius:15px}
+  .topbar-inner {padding-block:9px 12px; gap:6px}
+  .connection {width:100%; justify-content:space-between}
+  .connection::before {display:none}
+  #connectionBadge {margin-left:4px}
+  #connect {min-height:36px; font-size:13px}
+  .overview {grid-template-columns:auto minmax(0,1fr); row-gap:10px}
+  .product {grid-area:1/2/3/3; height:94px; width:100%; justify-self:end}
+  .device-heading {justify-content:space-between}
+  .readouts {display:flex; gap:10px}
+  .readouts div+div {padding-left:10px}
+  .readouts dt {font-size:11.5px}
+  .readouts dd {font-size:13px}
+  #read {margin:0}
+  .device-heading h2, .eq-heading h2, h2 {font-size:18px}
+  .device-heading p {font-size:12px}
+  .eq-heading {margin-right:-6px}
+  .eq-heading button {width:32px; padding:0}
+  .eq-heading .divider, .eq-heading button span {display:none}
+  .eq-heading .title {gap:6px}
+  .slot {padding:3px 6px; font-size:11px}
+  .equalizer {gap:12px}
+  .plot-frame {min-height:212px; margin-inline:-6px}
+  .axis-label {font-size:11px}
+  .preamp {gap:12px; padding-top:12px}
+  .preamp label {font-size:13px; gap:6px}
+  .range-end {display:none}
+  .bank-heading {flex-wrap:wrap; gap:8px; margin-bottom:7px}
+  .bank .actions {gap:6px; flex-wrap:wrap}
+  .templates select, .bank button {min-height:34px; font-size:12px}
+  .templates select {padding-inline:29px 22px}
+  .templates svg:first-child {left:8px}
+  .bank button {padding-inline:9px; gap:5px}
+  .bands-table, .bands-table tbody {display:block; width:100%}
+  .bands-table thead {position:absolute; clip-path:inset(50%); overflow:hidden; width:1px; height:1px}
+  .bands-table tbody tr {
+    display:grid; grid-template-columns:27px minmax(0,1.2fr) minmax(0,1fr) minmax(0,.74fr);
+    align-items:center; gap:6px 9px; height:auto; border-top:1px solid var(--stroke); padding-block:12px;
+  }
+  .bands-table tbody tr:last-child {padding-bottom:4px}
+  .bands-table tbody tr>:is(th,td):nth-child(n) {padding:0; height:auto; min-width:0}
+  .bands-table .band-id {margin:0}
+  .bands-table .filter svg:first-child {display:none}
+  .bands-table .filter select {padding-left:8px}
+  .bands-table tbody tr td:nth-child(4) {grid-row:2; grid-column:2/5}
+  .gain input[type=range] {display:block}
+  .gain .value-box {flex:0 0 80px}
+  .bands-table td:last-child {position:relative}
+  .bands-table .q-label {display:block; position:absolute; left:7px; top:50%; transform:translateY(-50%); font-size:11px; color:var(--muted)}
+  .bands-table input[data-key=q] {padding:0 2px 0 15px}
+  .hardware {display:flex}
+  .hardware .hardware-row:nth-child(3) {border-top:1px solid var(--stroke)}
+  .commit-inner {flex-direction:column; align-items:stretch; gap:8px}
+  .commit-state svg {height:18px; width:18px}
+  .commit-state strong {font-size:13px}
+  #status {font-size:12px; line-height:1.4}
+  .commit-actions {justify-content:space-between}
+  .commit-actions button {flex:1; padding-inline:6px; min-height:40px; font-size:12px}
+  .commit-actions svg {width:16px; height:16px}
+}
+@media (max-width:410px) {
+  .wrap {width:calc(100% - 20px)}
+  .panel {padding-inline:12px}
+  .eq-heading h2, .bank-heading h2 {font-size:16px}
+  .eq-heading .actions {gap:0}
+  .bank-heading button svg {display:none}
+  .bands-table tbody tr {gap:6px; grid-template-columns:23px minmax(0,1.16fr) minmax(0,1fr) minmax(0,.78fr)}
+  .band-id {width:23px; height:23px; font-size:12px}
+  .bands-table input[type=number] {font-size:13px}
+  .bands-table .value-box {padding-inline:3px 6px}
+  .value-box span {font-size:11px}
+}
+@media (max-width:365px) {
+  .eq-heading .title {flex-direction:column; align-items:start; gap:1px}
+  .commit-actions button {white-space:normal; line-height:1.25}
+  .commit-actions svg, .preamp svg, .templates svg:first-child {display:none}
+  .templates select {padding-left:8px}
+  .bands-table .filter select {font-size:12px; padding-left:4px; padding-right:17px}
+  .filter svg:last-child {width:13px; right:3px}
+  .bands-table .q-label {left:4px}
+  .bands-table input[data-key=q] {padding-left:11px}
+}
+@media (max-height:610px) {
+  .commit-bar {position:static}
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after {transition:none !important}
+}
